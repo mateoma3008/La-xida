@@ -1,0 +1,313 @@
+/* MENU.CSS — Carta por secciones, estilo lista premium */
+
+.menu {
+  background: var(--marfil);
+  padding-top: var(--sp-3xl);
+}
+
+/* ── Cabecera ── */
+.menu__head { text-align: center; margin-bottom: var(--sp-xl); }
+.menu__title {
+  font-family: var(--font-title);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--bosque);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+.menu__sub {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: var(--suave);
+  max-width: 500px;
+  margin: 0 auto;
+}
+.menu__sub strong { color: var(--texto); font-weight: 600; }
+
+/* ── Tabs ── */
+.menu__tabs-wrap {
+  background: var(--marfil);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  position: sticky;
+  top: 62px;
+  z-index: 10;
+}
+.menu__tabs {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-inline: var(--sp-m);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.menu__tabs::-webkit-scrollbar { display: none; }
+
+.menu__tab {
+  flex-shrink: 0;
+  padding: 1.05rem 1.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--suave);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  position: relative;
+}
+.menu__tab:hover { color: var(--bosque); }
+.menu__tab.active,
+.menu__tab[aria-selected="true"] {
+  color: var(--bosque);
+  border-bottom-color: var(--dorado);
+}
+/* Indicador animado bajo el tab activo */
+.menu__tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: var(--dorado);
+  border-radius: 2px;
+  animation: tabSlide 0.28s var(--ease) both;
+}
+@keyframes tabSlide {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Panels ── */
+.menu__panel { display: none; padding-bottom: var(--sp-3xl); }
+.menu__panel.active { display: block; animation: panelFadeIn 0.38s var(--ease) both; }
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Banner foto del panel ── */
+.menu__panel-hero {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  margin-bottom: var(--sp-2xl);
+}
+.menu__panel-hero img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transform: scale(1.04);
+  transition: transform 6s var(--ease);
+}
+.menu__panel.active .menu__panel-hero img { transform: scale(1); }
+
+.menu__panel-hero-text {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(15,13,9,0.80) 0%, rgba(15,13,9,0.30) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--sp-l) var(--sp-xl);
+}
+.menu__panel-hero-text h3 {
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+.menu__panel-hero-text p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.68);
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+/* ── Layout split: lista + foto lateral ── */
+.menu-split {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--sp-2xl);
+  align-items: start;
+  margin-bottom: var(--sp-l);
+}
+.menu-split--reverse {
+  grid-template-columns: 280px 1fr;
+}
+
+/* ── Foto decorativa lateral ── */
+.menu-accent-photo {
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  height: 320px;
+  position: sticky;
+  top: 120px;
+}
+.menu-accent-photo--tall { height: 420px; }
+.menu-accent-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.menu-accent-photo:hover img { transform: scale(1.04); }
+
+/* ── Foto de ruptura entre secciones ── */
+.menu-photo-break {
+  height: 180px;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  margin-block: var(--sp-xl);
+}
+.menu-photo-break img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 0.7s var(--ease);
+}
+.menu-photo-break:hover img { transform: scale(1.03); }
+
+/* ── Sección ── */
+.menu-section { margin-bottom: var(--sp-xl); }
+
+.menu-section__title {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--bosque);
+  margin-bottom: var(--sp-m);
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid rgba(200,137,42,0.20);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.005em;
+}
+
+/* ── Lista de platos ── */
+.menu-list { display: flex; flex-direction: column; }
+
+.menu-list__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: var(--sp-m);
+  padding-block: 0.95rem;
+  border-bottom: 1px solid rgba(0,0,0,0.055);
+  transition: background var(--dur) var(--ease);
+  border-radius: var(--radius);
+  padding-inline: 0.5rem;
+  margin-inline: -0.5rem;
+  /* stagger animado desde base.css */
+}
+.menu-list__item:last-child { border-bottom: none; }
+.menu-list__item:hover { background: rgba(200,137,42,0.04); }
+
+.menu-list__item-left {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.menu-list__item-name {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--texto);
+  line-height: 1.3;
+}
+.menu-list__item-desc {
+  font-size: 0.78rem;
+  color: var(--suave);
+  line-height: 1.5;
+}
+.menu-list__item-price {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dorado);
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* ── Nota ── */
+.menu-note {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--suave);
+  line-height: 1.65;
+}
+
+/* ── CTA reservar dentro de carta ── */
+.menu-reserve-cta {
+  text-align: center;
+  padding-top: var(--sp-xl);
+  border-top: 1px solid rgba(0,0,0,0.06);
+  margin-top: var(--sp-xl);
+}
+
+/* ── Bebidas: dos columnas ── */
+.bebidas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2xl);
+  margin-bottom: var(--sp-l);
+}
+
+/* ── Eventos ── */
+.eventos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-l);
+  margin-bottom: var(--sp-xl);
+}
+.evento-card {
+  background: var(--crema);
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: var(--radius-m);
+  padding: var(--sp-l);
+  text-align: center;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.evento-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-m); }
+.evento-card__icon { font-size: 2.2rem; margin-bottom: var(--sp-s); }
+.evento-card h4 {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--bosque);
+  margin-bottom: 0.5rem;
+}
+.evento-card p { font-size: 0.85rem; line-height: 1.65; color: var(--suave); }
+
+.eventos-cta { text-align: center; }
+.eventos-cta p { font-size: 0.9rem; color: var(--suave); margin-bottom: var(--sp-m); }
+.eventos-btns { display: flex; gap: var(--sp-s); justify-content: center; flex-wrap: wrap; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .menu-split,
+  .menu-split--reverse { grid-template-columns: 1fr; }
+  .menu-accent-photo { position: static; height: 220px; margin-bottom: var(--sp-m); }
+  .menu-accent-photo--tall { height: 220px; }
+  .menu-split--reverse .menu-accent-photo { order: -1; }
+  .bebidas-grid { grid-template-columns: 1fr; gap: var(--sp-l); }
+  .eventos-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .menu__tabs-wrap { top: 58px; }
+  .menu__tab { padding: 0.9rem 1rem; font-size: 0.73rem; }
+  .menu__panel-hero { height: 160px; }
+  .menu__panel-hero-text { padding: var(--sp-m); }
+  .eventos-grid { grid-template-columns: 1fr; }
+  .menu-photo-break { height: 130px; }
+  .menu-accent-photo { height: 180px; }
+}

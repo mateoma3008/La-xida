@@ -1,0 +1,69 @@
+/* STORY.CSS — Historia breve y elegante */
+
+.story {
+  position: relative;
+  padding-block: var(--sp-3xl);
+  overflow: hidden;
+}
+.story__bg { position: absolute; inset: 0; }
+.story__bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.story__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(12,20,16,0.91) 0%, rgba(26,46,30,0.84) 100%);
+}
+
+.story__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2xl);
+  align-items: center;
+}
+
+.story__text { color: #fff; }
+
+.story__title {
+  font-family: var(--font-title);
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
+}
+.story__title em { font-style: italic; font-weight: 400; color: rgba(255,255,255,0.80); }
+
+.story__text p {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.70);
+  margin-bottom: 1.5rem;
+  max-width: 500px;
+}
+
+.story__text blockquote {
+  border-left: 3px solid var(--dorado);
+  padding-left: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.65;
+  max-width: 440px;
+}
+
+/* Imagen */
+.story__img {
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  box-shadow: var(--shadow-l);
+}
+.story__img img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 768px) {
+  .story__inner { grid-template-columns: 1fr; }
+  .story__img { aspect-ratio: 16/9; max-height: 280px; }
+}

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="La Xida — Restaurante fusión mexicano-asturiana en Madrid. Tapas, brunch, cócteles, tardeo y eventos privados en Calle López de Hoyos 11." />
+  <title>La Xida | Azteca Asturiana · Restaurante Fusión en Madrid</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/story.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/reservations.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"La Xida","description":"Restaurante de cocina fusión mexicano-asturiana en Madrid. Azteca Asturiana.","telephone":["911483897","677709978"],"email":"mexiast23@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Calle López de Hoyos 11","addressLocality":"Madrid","postalCode":"28006","addressCountry":"ES"},"servesCuisine":["Mexicana","Asturiana","Fusión"],"priceRange":"€€–€€€","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"31"}}
+  </script>
+</head>
+<body>
+
+  <!-- ══ NAV ══════════════════════════════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#inicio" class="nav__logo" aria-label="La Xida">
+        <img src="assets/images/logo.svg" alt="La Xida" class="nav__logo-img" />
+      </a>
+      <nav class="nav__menu" id="navMenu" aria-label="Menú principal">
+        <ul class="nav__list">
+          <li><a href="#concepto"  class="nav__link">Concepto</a></li>
+          <li><a href="#carta"     class="nav__link">La Carta</a></li>
+          <li><a href="#historia"  class="nav__link">Historia</a></li>
+          <li><a href="#opiniones" class="nav__link">Opiniones</a></li>
+          <li><a href="#contacto"  class="nav__link">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="reservas.html" class="btn btn--primary nav__cta">Reservar mesa</a>
+      <button class="nav__hamburger" id="navHamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══════════════════════════════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg">
+      <img src="assets/images/interior-2.jpg" alt="Interior de La Xida, Madrid" class="hero__img" loading="eager" fetchpriority="high" />
+      <div class="hero__overlay"></div>
+    </div>
+    <div class="hero__content">
+      <span class="hero__eyebrow">Madrid · López de Hoyos 11</span>
+      <h1 class="hero__title">Azteca<br /><em>Asturiana</em></h1>
+      <p class="hero__sub">México y Asturias en una misma mesa.<br/>Elegante, divertido y con mucha personalidad.</p>
+      <div class="hero__btns">
+        <a href="reservas.html" class="btn btn--primary btn--lg">Reservar mesa</a>
+        <a href="#carta"        class="btn btn--ghost  btn--lg">Ver la carta</a>
+      </div>
+    </div>
+    <a href="#stats" class="hero__scroll" aria-label="Ver más">
+      <span class="hero__scroll-arrow"></span>
+    </a>
+  </section>
+
+  <!-- ══ STATS BAR ══════════════════════════════ -->
+  <div class="stats" id="stats">
+    <div class="stats__inner">
+      <div class="stats__item">
+        <strong class="stats__num">
+          <span class="js-count" data-to="4.7" data-dec="1">0</span>&thinsp;★
+        </strong>
+        <span>TripAdvisor</span>
+      </div>
+      <div class="stats__sep"></div>
+      <div class="stats__item">
+        <strong class="stats__num">
+          Top&nbsp;<span class="js-count" data-to="1465">0</span>
+        </strong>
+        <span>restaurantes en Madrid</span>
+      </div>
+      <div class="stats__sep"></div>
+      <div class="stats__item">
+        <strong class="stats__num stats__num--text">México · Asturias</strong>
+        <span>fusión auténtica</span>
+      </div>
+      <div class="stats__sep"></div>
+      <div class="stats__item">
+        <strong class="stats__num stats__num--text">Cocina abierta</strong>
+        <span>trompo al pastor</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CONCEPTO ═══════════════════════════════ -->
+  <section class="about" id="concepto">
+    <div class="about__duality">
+      <div class="about__half about__half--a fade-left">
+        <img src="assets/images/callos.webp" alt="Cocina asturiana en La Xida" loading="lazy" />
+        <div class="about__half-label">Asturias</div>
+      </div>
+      <div class="about__divider"><span>✕</span></div>
+      <div class="about__half about__half--m fade-right">
+        <img src="assets/images/tacos.webp" alt="Cocina mexicana en La Xida" loading="lazy" />
+        <div class="about__half-label">México</div>
+      </div>
+    </div>
+
+    <div class="container about__text-wrap">
+      <div class="about__text fade-up">
+        <span class="eyebrow">El concepto</span>
+        <h2 class="about__title">Una fiesta<br/><em>de los sentidos</em></h2>
+        <p class="about__lead">
+          La Xida se autodefine como <strong>"Azteca Asturiana"</strong>: elegante, divertida y con personalidad. Una barra con alma de sidrería, una sala que te lleva a <strong>Tulum y Oaxaca</strong>, y una carta diseñada por el chef <strong>Antonio Barreiro</strong> que mezcla lo mejor de dos gastronomías.
+        </p>
+        <p class="about__body">
+          Nuestra cocina es abierta. El <strong>trompo al pastor</strong> gira ante ti desde cualquier punto de la sala. Tapas, cócteles de autor, brunch de fin de semana y eventos privados. Todo en una misma dirección.
+        </p>
+        <a href="reservas.html" class="btn btn--coral" style="margin-top:1.75rem">Reserva tu experiencia</a>
+      </div>
+    </div>
+
+    <div class="about__gallery stagger">
+      <div class="about__gallery-item">
+        <img src="assets/images/interior-2.jpg"           alt="Ambiente de La Xida" loading="lazy" />
+      </div>
+      <div class="about__gallery-item">
+        <img src="assets/images/camarero-con-coctel.webp" alt="Cócteles en La Xida" loading="lazy" />
+      </div>
+      <div class="about__gallery-item">
+        <img src="assets/images/taco-profesional.webp"    alt="Taco de autor" loading="lazy" />
+      </div>
+      <div class="about__gallery-item">
+        <img src="assets/images/interior-3.webp"          alt="Interior de La Xida" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CARTA ══════════════════════════════════ -->
+  <section class="menu" id="carta">
+    <div class="container menu__head fade-up">
+      <span class="eyebrow">Lo que ofrecemos</span>
+      <h2 class="menu__title">La Carta</h2>
+      <p class="menu__sub">Platos elaborados con ingredientes frescos y mucho corazón.<br/>Carta de temporada diseñada por el chef <strong>Antonio Barreiro</strong>.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="menu__tabs-wrap">
+      <div class="menu__tabs fade-up" role="tablist">
+        <button class="menu__tab active" data-tab="tapas"   role="tab" aria-selected="true"  aria-controls="panel-tapas">Tapas</button>
+        <button class="menu__tab"        data-tab="carta"   role="tab" aria-selected="false" aria-controls="panel-carta">Carta</button>
+        <button class="menu__tab"        data-tab="brunch"  role="tab" aria-selected="false" aria-controls="panel-brunch">Brunch</button>
+        <button class="menu__tab"        data-tab="bebidas" role="tab" aria-selected="false" aria-controls="panel-bebidas">Bebidas</button>
+        <button class="menu__tab"        data-tab="eventos" role="tab" aria-selected="false" aria-controls="panel-eventos">Eventos</button>
+      </div>
+    </div>
+
+    <!-- ── TAPAS ── -->
+    <div class="menu__panel active" id="panel-tapas" role="tabpanel">
+      <div class="menu__panel-hero">
+        <img src="assets/images/nachos.webp" alt="Tapas en La Xida" loading="lazy" />
+        <div class="menu__panel-hero-text">
+          <h3>Tapas &amp; Picoteo</h3>
+          <p>La barra con alma de sidrería asturiana</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="menu-split">
+          <div>
+            <div class="menu-section fade-up">
+              <h3 class="menu-section__title">De la barra</h3>
+              <ul class="menu-list stagger">
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Nachos al pastor</span>
+                    <span class="menu-list__item-desc">Tortilla artesanal, salsa verde, queso fundido y trompo</span>
+                  </div>
+                  <span class="menu-list__item-price">12 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Guacamole de la casa</span>
+                    <span class="menu-list__item-desc">Aguacate, tomate, jalapeño, cilantro y cebolla asturiana</span>
+                  </div>
+                  <span class="menu-list__item-price">8 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Quesadilla de Cabrales</span>
+                    <span class="menu-list__item-desc">Queso Cabrales DOP, tortilla de harina y chile morita</span>
+                  </div>
+                  <span class="menu-list__item-price">9 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Elotes asturianos</span>
+                    <span class="menu-list__item-desc">Maíz asado, mayonesa de sidra, chile piquín y queso curado</span>
+                  </div>
+                  <span class="menu-list__item-price">6 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Tostadas de berberechos</span>
+                    <span class="menu-list__item-desc">Berberechos del Cantábrico, aguacate y salsa habanero suave</span>
+                  </div>
+                  <span class="menu-list__item-price">11 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Croquetas de cocido</span>
+                    <span class="menu-list__item-desc">Masa cremosa de cocido tradicional con toque de chipotle</span>
+                  </div>
+                  <span class="menu-list__item-price">9 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Mini tacos de cecina</span>
+                    <span class="menu-list__item-desc">Cecina de León, guacamole, queso fresco y pico de gallo</span>
+                  </div>
+                  <span class="menu-list__item-price">10 €</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="menu-accent-photo fade-right">
+            <img src="assets/images/tacos-2.webp" alt="Tapas en La Xida" loading="lazy" />
+          </div>
+        </div>
+        <div class="menu-reserve-cta fade-up">
+          <a href="reservas.html" class="btn btn--coral">Reservar una mesa</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARTA ── -->
+    <div class="menu__panel" id="panel-carta" role="tabpanel" hidden>
+      <div class="menu__panel-hero">
+        <img src="assets/images/comida-4.webp" alt="Platos de La Xida" loading="lazy" />
+        <div class="menu__panel-hero-text">
+          <h3>Platos Fusión</h3>
+          <p>Lo mejor de Asturias y México, en cada plato</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="menu-section fade-up">
+          <h3 class="menu-section__title">Entrantes</h3>
+          <ul class="menu-list stagger">
+            <li class="menu-list__item">
+              <div class="menu-list__item-left">
+                <span class="menu-list__item-name">Tostadas de berberechos</span>
+                <span class="menu-list__item-desc">Berberechos del Cantábrico, aguacate y salsa habanero suave</span>
+              </div>
+              <span class="menu-list__item-price">11 €</span>
+            </li>
+            <li class="menu-list__item">
+              <div class="menu-list__item-left">
+                <span class="menu-list__item-name">Ceviche asturiano</span>
+                <span class="menu-list__item-desc">Pescado blanco, leche de tigre con sidra, cebolla morada y choclo</span>
+              </div>
+              <span class="menu-list__item-price">14 €</span>
+            </li>
+            <li class="menu-list__item">
+              <div class="menu-list__item-left">
+                <span class="menu-list__item-name">Salpicón de marisco</span>
+                <span class="menu-list__item-desc">Marisco del Cantábrico con vinagreta de chile y cilantro</span>
+              </div>
+              <span class="menu-list__item-price">13 €</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Foto destacada entre secciones -->
+        <div class="menu-photo-break fade-in">
+          <img src="assets/images/taco-profesional.webp" alt="Cocina de La Xida" loading="lazy" />
+        </div>
+
+        <div class="menu-section fade-up">
+          <h3 class="menu-section__title">Principales</h3>
+          <ul class="menu-list stagger">
+            <li class="menu-list__item">
+              <div class="menu-list__item-left">
+                <span class="menu-list__item-name">Tacos al pastor del trompo</span>
+                <span class="menu-list__item-desc">Del trompo rotativo, piña asada, cilantro y cebolla · 3 unidades</span>
+              </div>
+              <span class="menu-list__item-price">16 €</span>
+            </li>
+            <li class="menu-list__item">
+              <div class="menu-list__item-left">
+                <span class="menu-list__item-name">Callos a la Xida</span>
+                <span class="menu-list__item-desc">Callos asturianos con guajillo, chorizo y morcilla asturiana</span>
+              </div>
+              <span class="menu-list__item-price">17 €</span>
+            </li>
+            <li class="menu-list__item">
+              <div class="menu-list__item-left">
+                <span class="menu-list__item-name">Merluza en salsa verde de epazote</span>
+                <span class="menu-list__item-desc">Merluza del Cantábrico, almejas, salsa verde asturiana y epazote</span>
+              </div>
+              <span class="menu-list__item-price">19 €</span>
+            </li>
+            <li class="menu-list__item">
+              <div class="menu-list__item-left">
+                <span class="menu-list__item-name">Fabada con epazote</span>
+                <span class="menu-list__item-desc">Fabas asturianas, compango tradicional y toque de hierba santa</span>
+              </div>
+              <span class="menu-list__item-price">16 €</span>
+            </li>
+            <li class="menu-list__item">
+              <div class="menu-list__item-left">
+                <span class="menu-list__item-name">Rabo de toro con mole negro</span>
+                <span class="menu-list__item-desc">Rabo guisado durante horas con mole negro oaxaqueño y polenta asturiana</span>
+              </div>
+              <span class="menu-list__item-price">18 €</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-section fade-up">
+          <h3 class="menu-section__title">Postres</h3>
+          <p class="menu-note">Consulta nuestra selección de postres con el equipo. Cambiamos la carta según temporada.</p>
+        </div>
+
+        <div class="menu-reserve-cta fade-up">
+          <a href="reservas.html" class="btn btn--coral">Reservar una mesa</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BRUNCH ── -->
+    <div class="menu__panel" id="panel-brunch" role="tabpanel" hidden>
+      <div class="menu__panel-hero">
+        <img src="assets/images/comida.jpg" alt="Brunch en La Xida" loading="lazy" />
+        <div class="menu__panel-hero-text">
+          <h3>Brunch</h3>
+          <p>Sábados y domingos · Desde las 13:15h</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="menu-split menu-split--reverse">
+          <div class="menu-accent-photo menu-accent-photo--tall fade-left">
+            <img src="assets/images/comida.webp" alt="Brunch en La Xida" loading="lazy" />
+          </div>
+          <div>
+            <div class="menu-section fade-up">
+              <h3 class="menu-section__title">El brunch más diferente de Madrid</h3>
+              <ul class="menu-list stagger">
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Huevos divorciados</span>
+                    <span class="menu-list__item-desc">Dos huevos fritos, salsa roja y verde, frijoles y tortillas de maíz</span>
+                  </div>
+                  <span class="menu-list__item-price">13 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Chilaquiles verdes</span>
+                    <span class="menu-list__item-desc">Totopos en salsa verde, crema, queso fresco, cebolla y cilantro</span>
+                  </div>
+                  <span class="menu-list__item-price">13 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Tostadas de aguacate y anchoa</span>
+                    <span class="menu-list__item-desc">Pan de masa madre, aguacate, anchoas del Cantábrico y aceite de chile</span>
+                  </div>
+                  <span class="menu-list__item-price">12 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Bowl asturiano</span>
+                    <span class="menu-list__item-desc">Arroz, frijoles negros, huevo pochado, plátano frito y chipotle</span>
+                  </div>
+                  <span class="menu-list__item-price">14 €</span>
+                </li>
+                <li class="menu-list__item">
+                  <div class="menu-list__item-left">
+                    <span class="menu-list__item-name">Tortas de cochinita</span>
+                    <span class="menu-list__item-desc">Pan artesanal, cochinita pibil, cebolla encurtida y achiote</span>
+                  </div>
+                  <span class="menu-list__item-price">13 €</span>
+                </li>
+              </ul>
+              <p class="menu-note" style="margin-top:1rem">Disponible sábados y domingos · Reserva recomendada</p>
+            </div>
+            <a href="reservas.html" class="btn btn--coral" style="margin-top:var(--sp-m)">Reservar para el brunch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BEBIDAS ── -->
+    <div class="menu__panel" id="panel-bebidas" role="tabpanel" hidden>
+      <div class="menu__panel-hero">
+        <img src="assets/images/camarero-con-coctel.webp" alt="Cócteles en La Xida" loading="lazy" />
+        <div class="menu__panel-hero-text">
+          <h3>Bebidas &amp; Cócteles</h3>
+          <p>Cócteles de autor · Sidra natural · Mezcales seleccionados</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="bebidas-grid">
+          <div class="menu-section fade-up">
+            <h3 class="menu-section__title">🍸 Cócteles de autor</h3>
+            <ul class="menu-list stagger">
+              <li class="menu-list__item">
+                <div class="menu-list__item-left">
+                  <span class="menu-list__item-name">Margarita de sidra</span>
+                  <span class="menu-list__item-desc">Tequila, triple seco, limón y sidra natural asturiana</span>
+                </div>
+                <span class="menu-list__item-price">11 €</span>
+              </li>
+              <li class="menu-list__item">
+                <div class="menu-list__item-left">
+                  <span class="menu-list__item-name">Paloma asturiana</span>
+                  <span class="menu-list__item-desc">Tequila blanco, pomelo, sal de chile y espuma de manzana</span>
+                </div>
+                <span class="menu-list__item-price">12 €</span>
+              </li>
+              <li class="menu-list__item">
+                <div class="menu-list__item-left">
+                  <span class="menu-list__item-name">Mezcal Negroni Xidu</span>
+                  <span class="menu-list__item-desc">Mezcal artesanal, Campari, vermouth rojo y naranja</span>
+                </div>
+                <span class="menu-list__item-price">13 €</span>
+              </li>
+              <li class="menu-list__item">
+                <div class="menu-list__item-left">
+                  <span class="menu-list__item-name">Oaxaca Old Fashioned</span>
+                  <span class="menu-list__item-desc">Mezcal, bourbon, Angostura y twist de naranja</span>
+                </div>
+                <span class="menu-list__item-price">13 €</span>
+              </li>
+            </ul>
+          </div>
+          <div class="menu-section fade-up">
+            <h3 class="menu-section__title">🍶 Sidra · Vinos · Sin alcohol</h3>
+            <ul class="menu-list stagger">
+              <li class="menu-list__item">
+                <div class="menu-list__item-left">
+                  <span class="menu-list__item-name">Sidra natural DOP Asturias</span>
+                  <span class="menu-list__item-desc">Botella de sidra asturiana, escanciada en mesa</span>
+                </div>
+                <span class="menu-list__item-price">14 €</span>
+              </li>
+              <li class="menu-list__item">
+                <div class="menu-list__item-left">
+                  <span class="menu-list__item-name">Carta de vinos</span>
+                  <span class="menu-list__item-desc">Selección de blancos, tintos y rosados. Consulta disponibilidad</span>
+                </div>
+                <span class="menu-list__item-price">Consultar</span>
+              </li>
+              <li class="menu-list__item">
+                <div class="menu-list__item-left">
+                  <span class="menu-list__item-name">Agua de Jamaica</span>
+                  <span class="menu-list__item-desc">Flor de jamaica, azúcar de caña y limón · Sin alcohol</span>
+                </div>
+                <span class="menu-list__item-price">4 €</span>
+              </li>
+              <li class="menu-list__item">
+                <div class="menu-list__item-left">
+                  <span class="menu-list__item-name">Horchata de la casa</span>
+                  <span class="menu-list__item-desc">Arroz, canela y vainilla · Sin alcohol</span>
+                </div>
+                <span class="menu-list__item-price">5 €</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EVENTOS ── -->
+    <div class="menu__panel" id="panel-eventos" role="tabpanel" hidden>
+      <div class="menu__panel-hero">
+        <img src="assets/images/interior-2.jpg" alt="Eventos en La Xida" loading="lazy" />
+        <div class="menu__panel-hero-text">
+          <h3>Eventos &amp; Grupos</h3>
+          <p>Celebraciones, empresas, afterwork y tardeos en Madrid</p>
+        </div>
+      </div>
+      <div class="container">
+        <div class="eventos-grid stagger">
+          <div class="evento-card">
+            <div class="evento-card__icon">🎉</div>
+            <h4>Celebraciones privadas</h4>
+            <p>Reserva el espacio para tu grupo. Coordinamos menú, decoración y servicio para que no te preocupes de nada.</p>
+          </div>
+          <div class="evento-card">
+            <div class="evento-card__icon">🏢</div>
+            <h4>Comidas de empresa</h4>
+            <p>Menús cerrados para grupos desde 10 personas. Perfectos para reuniones, team buildings y celebraciones de equipo.</p>
+          </div>
+          <div class="evento-card">
+            <div class="evento-card__icon">🎵</div>
+            <h4>Afterwork &amp; Tardeo</h4>
+            <p>Música, cócteles y tapas para despedir la semana con estilo. La Xida es el plan perfecto para Madrid.</p>
+          </div>
+        </div>
+        <div class="eventos-cta fade-up">
+          <p>¿Tienes algo que celebrar? Cuéntanos.</p>
+          <div class="eventos-btns">
+            <a href="reservas.html" class="btn btn--primary btn--lg">Consultar disponibilidad</a>
+            <a href="mailto:mexiast23@gmail.com" class="btn btn--outline">Enviar email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HISTORIA ════════════════════════════════ -->
+  <section class="story" id="historia">
+    <div class="story__bg">
+      <img src="assets/images/exterior.webp" alt="La Xida exterior" loading="lazy" />
+      <div class="story__overlay"></div>
+    </div>
+    <div class="container story__inner">
+      <div class="story__text fade-left">
+        <span class="eyebrow eyebrow--light">Nuestra historia</span>
+        <h2 class="story__title">Una fusión<br/><em>que nació de familia</em></h2>
+        <p>El Grupo Xidu nace del vínculo de cinco socios con Asturias y México. Una chica mexicana con raíces asturianas vuelve a España y conoce a un joven asturiano. Tal y como hicieron sus antepasados durante la Guerra Civil, unen sus culturas. Así nace La Xida: no como tendencia, sino como herencia.</p>
+        <blockquote>"Si las gastronomías de cada región son maravillosas… imagínense si se fusionan."</blockquote>
+      </div>
+      <div class="story__img fade-right">
+        <img src="assets/images/interior-3.webp" alt="Ambiente en La Xida" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RESERVAS CTA ════════════════════════════ -->
+  <section class="reservations" id="reservas">
+    <div class="reservations__bg">
+      <img src="assets/images/comida.webp" alt="Mesa en La Xida" loading="lazy" />
+      <div class="reservations__overlay"></div>
+    </div>
+    <div class="container reservations__inner">
+      <div class="fade-up">
+        <span class="eyebrow eyebrow--light">¿Nos visitas?</span>
+        <h2 class="reservations__title">Reserva tu mesa</h2>
+        <p class="reservations__sub">Elige fecha, hora y número de personas. Rápido y sin complicaciones.</p>
+        <div class="reservations__btns">
+          <a href="reservas.html" class="btn btn--primary btn--lg">Reservar mesa</a>
+          <a href="tel:+34911483897" class="btn btn--outline-light btn--lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg>
+            Llamar
+          </a>
+        </div>
+      </div>
+      <div class="reservations__info fade-right">
+        <div class="reservations__hours-card">
+          <h3>Horario</h3>
+          <ul class="reservations__hours">
+            <li><span>Lunes</span><span class="closed">Cerrado</span></li>
+            <li><span>Mar – Jue</span><span>13:30–17:00 · 20:00–00:00</span></li>
+            <li><span>Vie – Sáb</span><span>13:15–17:00 · 20:00–01:00</span></li>
+            <li><span>Domingo</span><span>13:15–17:00</span></li>
+          </ul>
+          <div class="reservations__contact">
+            <a href="tel:+34911483897">911 483 897</a>
+            <a href="tel:+34677709978">677 709 978</a>
+            <a href="mailto:mexiast23@gmail.com">mexiast23@gmail.com</a>
+          </div>
+          <p class="reservations__policy">Guardamos tu mesa <strong>15 minutos</strong> de cortesía.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OPINIONES ══════════════════════════════ -->
+  <section class="reviews" id="opiniones">
+    <div class="container">
+      <span class="eyebrow fade-up">Lo que dicen nuestros clientes</span>
+      <div class="reviews__header fade-up">
+        <span class="reviews__score">4,7</span>
+        <div>
+          <div class="reviews__stars">★★★★★</div>
+          <p class="reviews__meta">en TripAdvisor · 31 opiniones · Top 1.500 restaurantes en Madrid</p>
+        </div>
+      </div>
+      <div class="reviews__grid stagger">
+        <article class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p>"Una experiencia gastronómica única. Los tacos al pastor son increíbles, y la combinación con la sidra asturiana es algo que no esperabas pero que funciona perfecto."</p>
+          <cite>— Cliente en TripAdvisor</cite>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p>"El ambiente es espectacular. La barra te recuerda a Asturias y la sala te transporta a México. Comida deliciosa y servicio muy atento. Sin duda volvemos."</p>
+          <cite>— Cliente en TripAdvisor</cite>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p>"Llevaba tiempo buscando algo así en Madrid. El concepto es original de verdad, no una fusión cualquiera. Se nota que hay historia y pasión detrás de cada plato."</p>
+          <cite>— Cliente en TripAdvisor</cite>
+        </article>
+      </div>
+      <div class="reviews__cta fade-up">
+        <a href="https://www.tripadvisor.es" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Ver todas las opiniones</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACTO ════════════════════════════════ -->
+  <section class="contact" id="contacto">
+    <div class="contact__layout">
+      <div class="contact__info fade-left">
+        <span class="eyebrow eyebrow--light">Encuéntranos</span>
+        <h2 class="contact__title">¿Cómo llegar?</h2>
+        <div class="contact__block">
+          <h3>Dirección</h3>
+          <address>Calle López de Hoyos 11<br/>28006 Madrid, España</address>
+          <a href="https://maps.google.com/?q=Calle+López+de+Hoyos+11,+Madrid" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--sm" style="margin-top:0.75rem">Abrir en Maps</a>
+        </div>
+        <div class="contact__block">
+          <h3>Teléfono</h3>
+          <a href="tel:+34911483897" class="contact__link">911 483 897</a>
+          <a href="tel:+34677709978" class="contact__link">677 709 978</a>
+        </div>
+        <div class="contact__block">
+          <h3>Email</h3>
+          <a href="mailto:mexiast23@gmail.com" class="contact__link">mexiast23@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact__map fade-right">
+        <iframe title="Mapa La Xida" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1518.4!2d-3.6786!3d40.4388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDI2JzE5LjciTiAzwrA0MCc0My4xIlc!5e0!3m2!1ses!2ses!4v1" width="100%" height="100%" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <img src="assets/images/logo.svg" alt="La Xida" class="footer__logo" />
+          <p>Azteca Asturiana · Madrid</p>
+          <p>C/ López de Hoyos 11, 28006</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <h4>Menú</h4>
+          <ul>
+            <li><a href="#concepto">El Concepto</a></li>
+            <li><a href="#carta">La Carta</a></li>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <div class="footer__contact">
+          <h4>Contacto</h4>
+          <a href="tel:+34911483897">911 483 897</a>
+          <a href="tel:+34677709978">677 709 978</a>
+          <a href="mailto:mexiast23@gmail.com">mexiast23@gmail.com</a>
+        </div>
+        <div class="footer__reserva">
+          <a href="reservas.html" class="btn btn--primary">Reservar mesa</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© <span id="yr"></span> La Xida · Grupo Xidu</p>
+        <p class="footer__legal"><a href="#">Aviso Legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></p>
+        <p class="footer__credit">Diseño por <a href="#">Kaive Studio</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
