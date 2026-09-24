@@ -64,7 +64,7 @@ export function StudyView() {
           <div className="mb-5 grid grid-cols-3 gap-4">
             <Stat label="Hoy" value={formatHours(perDay[todayIdx])} />
             <Stat label="Esta semana" value={formatHours(perDay.reduce((a, b) => a + b, 0))} />
-            <Stat label="Planificadas" value={planned.length} sub="próximos 14 días" />
+            <Stat label="Planificadas" value={planned.length} sub={planned.some((i) => i.demo) ? "incluye ejemplos" : "próximos 14 días"} />
           </div>
           <div className="grid gap-6 sm:grid-cols-[1fr_180px]">
             <WeekBars values={perDay} todayIndex={todayIdx} format={formatHours} color="var(--cat-study)" />

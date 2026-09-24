@@ -60,16 +60,19 @@ export function DayTimeline({ date, filter = "all" }: { date: Date; filter?: Fil
         <div className="mb-5 space-y-1.5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-fg-3">Todo el día · sin hora</p>
           {untimed.map((i) => (
-            <button
+            <div
               key={i.id}
+              role="button"
+              tabIndex={0}
               onClick={() => ui.openItem(i)}
-              className={cx("flex w-full items-center gap-3 rounded-xl bg-surface-2/60 px-3 py-2 text-left hover:bg-surface-2", i.demo && "demo-stripes")}
+              onKeyDown={(e) => e.key === "Enter" && ui.openItem(i)}
+              className={cx("flex w-full cursor-pointer items-center gap-3 rounded-xl bg-surface-2/60 px-3 py-2 text-left hover:bg-surface-2", i.demo && "demo-stripes")}
             >
               {i.source === "task" && <Checkbox checked={i.status === "done"} onChange={(v) => toggleTask(i.refId, v)} label={`Completar ${i.title}`} />}
               <span className="size-2 shrink-0 rounded-full" style={{ background: `var(--cat-${i.category})` }} />
               <span className={cx("flex-1 truncate text-sm", i.status === "done" && "text-fg-3 line-through")}>{i.title}</span>
               <span className="text-xs text-fg-3">{KIND_LABEL[i.kind]}</span>
-            </button>
+            </div>
           ))}
         </div>
       )}
@@ -239,9 +242,6 @@ export function TodayView() {
         <div className="space-y-5">
           <PendingTasksCard limit={8} />
           <ImportantCard me={me} />
-          <p className="px-1 text-xs text-fg-3">
-            Mañana: <button className="font-medium text-accent" onClick={() => ui.openAdd({ date: toDateKey(addDays(now, 1)) })}>planificar algo</button>
-          </p>
         </div>
       </div>
     </div>

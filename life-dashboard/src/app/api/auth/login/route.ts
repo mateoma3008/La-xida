@@ -19,6 +19,7 @@ export const POST = route(async (req) => {
   if (!safeEqual(password, env.appPassword)) {
     const e = entry && entry.reset > Date.now() ? entry : { count: 0, reset: Date.now() + 15 * 60_000 };
     e.count++;
+    if (attempts.size > 1000) attempts.clear();
     attempts.set(ip, e);
     throw new HttpError(401, "Contraseña incorrecta");
   }

@@ -105,7 +105,7 @@ async function fetchCalendarEvents(userId: string, cal: CalendarInfo, timeMin: s
 
 export async function listEvents(userId: string, timeMin: string, timeMax: string, tz: string): Promise<AgendaItem[]> {
   const calendars = (await listCalendars(userId)).filter((c) => c.visible);
-  const key = `${userId}|cal|ev|${calendars.map((c) => c.id).join(",")}|${timeMin}|${timeMax}`;
+  const key = `${userId}|cal|ev|${calendars.map((c) => c.id).join(",")}|${timeMin}|${timeMax}|${tz}`;
   return cached(key, 60_000, async () => {
     const results = await Promise.allSettled(calendars.map((c) => fetchCalendarEvents(userId, c, timeMin, timeMax, tz)));
     const ok = results.filter((r): r is PromiseFulfilledResult<AgendaItem[]> => r.status === "fulfilled");

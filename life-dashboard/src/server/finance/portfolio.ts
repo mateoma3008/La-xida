@@ -46,8 +46,9 @@ export async function getPortfolio(userId: string, force = false): Promise<Portf
     complete ? round(views.reduce((acc, v) => acc + (v[key] ?? 0), 0)) : null;
   const totalValue = sum("marketValueBase");
   const dayChange = sum("dayChangeBase");
-  const totalCost = sum("costBasisBase");
-  const totalReturn = totalValue !== null && totalCost !== null ? round(totalValue - totalCost) : null;
+  // The invested amount only depends on your cost basis + FX, not on live prices.
+  const totalCost = views.length && views.every((v) => v.costBasisBase !== null) ? round(views.reduce((a, v) => a + (v.costBasisBase ?? 0), 0)) : null;
+  const totalReturn = complete && totalValue !== null && totalCost !== null ? round(totalValue - totalCost) : null;
 
   return {
     baseCurrency: base,

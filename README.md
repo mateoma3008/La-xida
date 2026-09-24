@@ -78,3 +78,9 @@ La Xida - Rediseño Web/
 Proyecto gestionado por **Kaive Studio**  
 Contacto comercial: Diego Martínez  
 Diseño y desarrollo: Mateo Martínez
+
+---
+
+## Otros proyectos en este repositorio
+
+- [`life-dashboard/`](life-dashboard/) — **Life**, dashboard personal (agenda, tareas, estudio, fitness, finanzas) con Google Calendar, Gmail y Fitbit. Instrucciones en [`life-dashboard/README.md`](life-dashboard/README.md).

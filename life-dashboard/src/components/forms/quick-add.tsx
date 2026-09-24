@@ -102,7 +102,7 @@ export function QuickAddModal({ open, prefill, onClose, me }: { open: boolean; p
           title: form.title.trim(),
           description: form.description || null,
           dueDate: form.date || null,
-          dueTime: form.startTime || null,
+          dueTime: form.date && form.startTime ? form.startTime : null,
           durationMin: duration && duration > 0 ? duration : null,
           priority: form.priority,
           category: form.category,
@@ -155,7 +155,7 @@ export function QuickAddModal({ open, prefill, onClose, me }: { open: boolean; p
               }
             }}
             placeholder="Escribe algo como «Estudiar matemáticas mañana de 17:00 a 18:30»"
-            className="w-full resize-none bg-transparent text-[17px] leading-snug tracking-[-0.01em] text-fg outline-none placeholder:text-fg-3"
+            className="w-full resize-none bg-transparent text-[17px] leading-snug tracking-[-0.01em] text-fg outline-none placeholder:text-fg-3 focus-visible:outline-none"
           />
           {!text && (
             <div className="mt-2 flex flex-wrap gap-1.5">

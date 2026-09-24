@@ -19,6 +19,9 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   return createPortal(<Palette onClose={onClose} />, document.body);
 }
 
+const groupCls =
+  "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-fg-3";
+
 const itemCls =
   "flex h-11 cursor-pointer items-center gap-3 rounded-xl px-3 text-sm text-fg-2 data-[selected=true]:bg-surface-2 data-[selected=true]:text-fg";
 
@@ -45,6 +48,9 @@ function Palette({ onClose }: { onClose: () => void }) {
   }
 
   const q = query.trim().toLowerCase();
+  const showAdd = !q || "agregar evento tarea nuevo añadir".includes(q) || parsed.type === "action";
+  const showSync = !q || "sincronizar actualizar sync".includes(q);
+  const showTheme = !q || "tema oscuro claro modo".includes(q);
   const navMatches = NAV_ITEMS.filter((n) => !q || n.label.toLowerCase().includes(q) || n.keywords.some((k) => k.includes(q)));
 
   return (
@@ -63,7 +69,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             value={query}
             onValueChange={setQuery}
             placeholder="Busca o escribe «Estudiar mañana a las 17»…"
-            className="h-14 w-full bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-3"
+            className="h-14 w-full bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-3 focus-visible:outline-none"
           />
           <kbd className="hidden rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] text-fg-3 sm:block">esc</kbd>
         </div>
@@ -71,7 +77,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           <Command.Empty className="px-3 py-6 text-center text-sm text-fg-3">No se encontró nada.</Command.Empty>
 
           {parsed.type === "create" && (
-            <Command.Group heading="Crear" className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-fg-3">
+            <Command.Group heading="Crear" className={groupCls}>
               <Command.Item
                 value="create-event"
                 className={itemCls}
@@ -112,8 +118,9 @@ function Palette({ onClose }: { onClose: () => void }) {
             </Command.Item>
           )}
 
-          <Command.Group heading="Acciones" className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-fg-3">
-            {(!q || "agregar evento tarea nuevo añadir".includes(q) || parsed.type === "action") && (
+          {(showAdd || showSync || showTheme) && (
+          <Command.Group heading="Acciones" className={groupCls}>
+            {showAdd && (
               <Command.Item
                 value="add"
                 className={itemCls}
@@ -126,7 +133,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                 <kbd className="text-[11px] text-fg-3">N</kbd>
               </Command.Item>
             )}
-            {(!q || "sincronizar actualizar sync".includes(q)) && (
+            {showSync && (
               <Command.Item
                 value="sync"
                 className={itemCls}
@@ -138,7 +145,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                 <RefreshCw className="size-4" /> <span className="flex-1">Sincronizar ahora</span>
               </Command.Item>
             )}
-            {(!q || "tema oscuro claro modo".includes(q)) && (
+            {showTheme && (
               <Command.Item
                 value="theme"
                 className={itemCls}
@@ -151,9 +158,10 @@ function Palette({ onClose }: { onClose: () => void }) {
               </Command.Item>
             )}
           </Command.Group>
+          )}
 
           {navMatches.length > 0 && (
-            <Command.Group heading="Ir a" className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-fg-3">
+            <Command.Group heading="Ir a" className={groupCls}>
               {navMatches.map((n) => (
                 <Command.Item key={n.href} value={`nav-${n.href}`} className={itemCls} onSelect={() => go(n.href)}>
                   <n.icon className="size-4" /> <span className="flex-1">{n.label}</span>

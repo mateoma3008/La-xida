@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { AgendaRow, CalendarSourceNote, groupByDay } from "@/components/agenda";
 import { useUI } from "@/components/shell/ui-context";
-import { Card, cx, Empty, ErrorNote, Skeleton, SkeletonList } from "@/components/ui";
+import { Badge, Card, cx, Empty, ErrorNote, Skeleton, SkeletonList } from "@/components/ui";
 import { ImportantCard, MetricsCard, PendingTasksCard, WeekBars } from "@/components/widgets";
 import { addDays, dayRange, useAgenda, useFitness, useMe, usePortfolio, useSessions, useSubjects, useTasks, weekRange } from "@/hooks/data";
 import { useNow } from "@/hooks/use-now";
@@ -36,6 +36,7 @@ export function DashboardView() {
     [items, now],
   );
   const loading = agenda.isLoading || tasks.isLoading;
+  const demoToday = todayItems.some((i) => i.demo);
   const pf = portfolio.data;
 
   return (
@@ -52,7 +53,7 @@ export function DashboardView() {
 
       {/* Summary + portfolio */}
       <div className="grid gap-5 lg:grid-cols-3">
-        <Card title="Resumen de hoy" className="lg:col-span-2">
+        <Card title="Resumen de hoy" className="lg:col-span-2" action={demoToday ? <Badge tone="demo">Incluye ejemplos</Badge> : undefined}>
           {loading ? (
             <SkeletonList rows={2} />
           ) : (

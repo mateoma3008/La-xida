@@ -17,7 +17,7 @@ const HOUR = 52; // px per hour
 const WEEKDAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
 const blockStyle = (item: AgendaItem) => ({
-  background: `color-mix(in srgb, var(--cat-${item.category}) ${item.status === "done" ? 8 : 15}%, var(--surface))`,
+  backgroundColor: `color-mix(in srgb, var(--cat-${item.category}) ${item.status === "done" ? 8 : 15}%, var(--surface))`,
   borderLeft: `3px solid var(--cat-${item.category})`,
 });
 
@@ -146,8 +146,8 @@ function TimeGrid({ days, items }: { days: Date[]; items: AgendaItem[] }) {
   const todayKey = toDateKey(now);
 
   useEffect(() => {
-    // Start around 07:00 (or one hour before now if later).
-    const h = Math.max(7, Math.min(now.getHours() - 1, 16));
+    // Start at 07:00; late in the evening, scroll so that "now" stays visible.
+    const h = now.getHours() >= 19 ? now.getHours() - 9 : 7;
     scroller.current?.scrollTo({ top: h * HOUR - 8 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

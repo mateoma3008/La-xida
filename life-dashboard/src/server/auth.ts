@@ -7,6 +7,7 @@ import { HttpError } from "./http";
 import { SESSION_COOKIE, verifySession, type Session } from "./session";
 
 const knownUsers = new Set<string>();
+let openModeSession: Session | null = null;
 
 export async function ensureUser(email: string, name?: string | null) {
   const db = await getDb();
@@ -35,8 +36,11 @@ export async function getSession(): Promise<Session | null> {
     return null;
   }
   if (authMode().open) {
-    const user = await ensureUser(ownerEmail());
-    return { userId: user.id, email: user.email };
+    if (!openModeSession) {
+      const user = await ensureUser(ownerEmail());
+      openModeSession = { userId: user.id, email: user.email };
+    }
+    return openModeSession;
   }
   return null;
 }
